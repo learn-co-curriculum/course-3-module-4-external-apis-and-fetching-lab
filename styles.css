@@ -61,19 +61,38 @@ h1 {
   margin-top: 10px;
 }
 
-/* Hidden Class for Error Handling */
+/* Hidden Class */
 .hidden {
   display: none;
 }
 
-/* BONUS: Loading Spinner */
+/* Loading Spinner */
 #loading-spinner {
   display: none;
   margin: 20px auto;
   text-align: center;
 }
 
-#loading-spinner img {
-  width: 50px;
-  height: 50px;
+/* Background Color Button */
+#color-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#color-btn:hover {
+  background-color: #1e7e34;
+}
+
+/* Key & Input Display */
+#key-display, #input-display {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
 }
