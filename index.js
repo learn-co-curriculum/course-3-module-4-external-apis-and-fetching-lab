@@ -1,6 +1,4 @@
-// // Your code here!
-// document.addEventListener("DOMContentLoaded", () => {
-    async function fetchWeatherAlerts(state) {
+async function fetchWeatherAlerts(state) {
     try {
         const response = await fetch(`https://api.weather.gov/alerts/active?area=${state}`)
         const data = await response.json()
@@ -8,61 +6,41 @@
         displayAlerts(data)
     } catch (error) {
         console.log(error)
+        displayError(error)
     }
-    }
+}
 
-    const input = document.getElementById('state-input')
-        let lastInput;
-        input.addEventListener('input', (event) => {
-            lastInput = event.target.value;
-        })
+function displayAlerts(data) {
+    const errorDisplay = document.getElementById('error-message')
+    errorDisplay.setAttribute('class', 'hidden')
+    errorDisplay.textContent = ''
 
-    function displayAlerts(data) {
-        const enter = document.getElementById('fetch-alerts');
-        const display = document.getElementById('alerts-display');
-        enter.addEventListener('click', () => {
-            const titleElement = document.createElement('h2')
-            const alertElement = document.createElement('h3')
-            titleElement.textContent = `${data.title}: ${data.features.length}`
-            alertElement.textContent = `headline : ${data.features.properties[0].headline}`
-            display.append(titleElement, alertElement)
+    const display = document.getElementById('alerts-display');
+    const titleElement = document.createElement('h2')
+    titleElement.textContent = `${data.title}: ${data.features.length}`
+    const headlineContainer = document.createElement('ul')
+    data.features.map((feature) => {
+        const headlineElement = document.createElement('li')
+        const text = feature.properties.headline
+        headlineElement.textContent = text;
+        headlineContainer.append(headlineElement)
     })
-    }
 
-// });
+    display.replaceChildren(titleElement, headlineContainer)
+}
 
-// async function fetchWeatherAlerts(state) {
-//     try {
-//         const response = await fetch(`https://api.weather.gov/alerts/active?area=${state}`)
-//         const data = await response.json()
-//         console.log(data)
-//         displayAlerts(data)
-//     } catch (error) {
-//         console.log(error)
-//     }
-// }
+function displayError(error) {
+    const errorDisplay = document.getElementById('error-message')
+    errorDisplay.removeAttribute('class')
+    errorDisplay.textContent = error
+}
 
-// function displayAlerts(data) {
-//     const display = document.getElementById('alerts-display');
-//     const titleElement = document.createElement('h2')
-//     const alertElement = document.createElement('h3')
-//     titleElement.textContent = `${data.title}: ${data.features.length}`
-//     alertElement.textContent = `headline" : ${headline}`
-//     display.append(titleElement, alertElement)
-// }
-
-// fetchWeatherAlerts('CA')
-
-
-// function buildToDo() {
-//     const myList = document.getElementById('tasks');
-//     const newLi = document.createElement('li');
-//     newLi.textContent = `${lastInput}`;
-//     myList.append(newLi);
-//   }
-
-//   const form = document.getElementById('create-task-form');
-//   form.addEventListener('submit', (event) => {
-//     event.preventDefault();
-//     buildToDo();
-//   })
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById('state-input')
+    const submitButton = document.getElementById('fetch-alerts')
+    submitButton.addEventListener('click', () => {
+        const stateAbbreviation = input.value
+        fetchWeatherAlerts(stateAbbreviation)
+        input.value = ''
+    })
+})
